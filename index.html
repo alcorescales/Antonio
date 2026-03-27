@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Workshop | From Good to Elite Editor — Antonio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #3b82f6;
+    --accent-light: #60a5fa;
+    --accent-dim: rgba(59,130,246,0.15);
+    --accent-glow: rgba(59,130,246,0.4);
+    --bg: #080c14;
+    --bg2: #0d1320;
+    --bg3: #111827;
+    --surface: #131c2e;
+    --surface2: #1a2540;
+    --border: rgba(59,130,246,0.18);
+    --text: #f0f4ff;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --white: #ffffff;
+    --font-main: 'Montserrat', sans-serif;
+    --font-display: 'DM Serif Display', serif;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h1, h2, h3 { font-family: var(--font-main); font-weight: 800; line-height: 1.15; }
+  .display { font-family: var(--font-display); }
+
+  .accent { color: var(--accent-light); }
+  .accent-bright { color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .container-sm { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  section { padding: 80px 0; }
+
+  /* ── STICKY TOP BAR ── */
+  #topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,12,20,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+  }
+
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .live-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-dim);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 12px 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+  }
+
+  .pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse-anim 1.6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse-anim {
+    0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 var(--accent-glow); }
+    50% { transform: scale(1.2); opacity: 0.9; box-shadow: 0 0 0 6px rgba(59,130,246,0); }
+  }
+
+  .topbar-date { font-size: 12px; font-weight: 600; color: var(--text2); }
+  .topbar-urgency { font-size: 11px; font-weight: 700; color: #f59e0b; letter-spacing: 0.05em; }
+
+  /* ── HERO ── */
+  #hero {
+    padding: 72px 0 60px;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59,130,246,0.12) 0%, transparent 70%),
+                linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-left: 3px solid var(--accent);
+    padding: 6px 14px;
+    background: var(--accent-dim);
+    border-radius: 0 8px 8px 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 24px;
+  }
+
+  .hero-headline {
+    font-size: clamp(32px, 5.5vw, 56px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: var(--text2);
+    max-width: 600px;
+    margin-bottom: 40px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  /* ── VSL ── */
+  .vsl-wrap {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 60px rgba(59,130,246,0.12), 0 24px 64px rgba(0,0,0,0.5);
+    max-width: 800px;
+    margin: 0 auto 24px;
+  }
+
+  /* ── EVENT INFO ROW ── */
+  .event-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text2);
+  }
+
+  .event-row span { display: flex; align-items: center; gap: 7px; }
+  .event-row .icon { font-size: 16px; }
+
+  /* ── COUNTDOWN ── */
+  .countdown-wrap {
+    margin-bottom: 32px;
+  }
+
+  .countdown-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 12px;
+  }
+
+  .countdown {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .cd-unit {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 14px 18px 10px;
+    text-align: center;
+    min-width: 72px;
+  }
+
+  .cd-num {
+    display: block;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent-light);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cd-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    margin-top: 4px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 32px var(--accent-glow), 0 4px 16px rgba(0,0,0,0.3);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    background: var(--accent-light);
+    box-shadow: 0 0 48px rgba(96,165,250,0.55), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  .btn-lg { font-size: 17px; padding: 20px 48px; }
+
+  .scarcity {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f59e0b;
+    margin-top: 14px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── SOCIAL PROOF BAR ── */
+  .proof-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+    padding: 18px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .avatars {
+    display: flex;
+  }
+
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--bg2);
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-light);
+    margin-left: -8px;
+  }
+
+  .avatar:first-child { margin-left: 0; }
+
+  .avatar-colors { background-color: var(--surface2); }
+
+  .proof-stars { color: #f59e0b; font-size: 15px; letter-spacing: 2px; }
+
+  .proof-text { font-size: 13px; color: var(--text2); font-weight: 500; flex: 1; min-width: 160px; }
+  .proof-text strong { color: var(--text); font-weight: 700; }
+
+  /* ── SECTION HEADERS ── */
+  .section-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+    margin-bottom: 16px;
+  }
+
+  .section-headline {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* ── AGENDA ── */
+  #agenda { background: var(--bg2); }
+
+  .agenda-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .agenda-item {
+    display: flex;
+    gap: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .agenda-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .agenda-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(59,130,246,0.1);
+  }
+
+  .agenda-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+    font-family: var(--font-display);
+    font-style: italic;
+  }
+
+  .agenda-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .agenda-desc { font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+  /* ── HOST ── */
+  #host { background: var(--bg); }
+
+  .host-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .host-photo-wrap {
+    position: sticky;
+    top: 80px;
+  }
+
+  .host-initials {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 280px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--accent-light);
+    font-family: var(--font-display);
+    font-style: italic;
+    box-shadow: 0 0 40px rgba(59,130,246,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .host-initials::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(59,130,246,0.1) 0%, transparent 60%);
+  }
+
+  .host-name {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+    line-height: 1.05;
+  }
+
+  .host-tagline {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-light);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .host-bio { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 32px; }
+  .host-bio p { margin-bottom: 14px; }
+  .host-bio strong { color: var(--text); }
+
+  .host-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 14px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .stat-box.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .stat-num {
+    display: block;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .stat-label { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; display: block; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--bg2); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .testi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .testi-card.visible { opacity: 1; transform: translateY(0); }
+
+  .testi-video-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--surface2);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .testi-video-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, transparent 100%);
+  }
+
+  .play-btn {
+    width: 50px; height: 50px;
+    background: rgba(59,130,246,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 0 24px var(--accent-glow);
+    position: relative;
+    z-index: 1;
+  }
+
+  .testi-stars { color: #f59e0b; font-size: 13px; margin-bottom: 8px; }
+
+  .result-badge {
+    display: inline-block;
+    background: rgba(34,197,94,0.12);
+    border: 1px solid rgba(34,197,94,0.3);
+    color: #4ade80;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .testi-quote {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .testi-quote strong { color: var(--accent-light); font-style: normal; }
+
+  .testi-name { font-size: 14px; font-weight: 700; }
+  .testi-role { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* ── REGISTER FORM ── */
+  #register { background: var(--bg3); }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    max-width: 560px;
+    margin: 0 auto;
+    box-shadow: 0 0 60px rgba(59,130,246,0.08), 0 24px 64px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .form-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 7px;
+  }
+
+  .form-group input {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-family: var(--font-main);
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+  }
+
+  .form-group input::placeholder { color: var(--text3); }
+
+  .form-group .optional-tag {
+    font-size: 10px;
+    color: var(--text3);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-left: 6px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    font-size: 16px;
+    padding: 18px;
+    border-radius: var(--radius);
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  .privacy {
+    font-size: 11px;
+    color: var(--text3);
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── FINAL CTA ── */
+  #final-cta {
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(59,130,246,0.1) 0%, transparent 70%),
+                var(--bg);
+    text-align: center;
+    padding: 80px 0;
+  }
+
+  .final-headline {
+    font-size: clamp(28px, 4.5vw, 46px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .final-sub {
+    font-size: 17px;
+    color: var(--text2);
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 36px 24px;
+    text-align: center;
+  }
+
+  .footer-mission { font-size: 15px; font-weight: 600; color: var(--text2); margin-bottom: 10px; }
+  .footer-copy { font-size: 12px; color: var(--text3); margin-bottom: 10px; }
+  .footer-disclaimer { font-size: 11px; color: var(--text3); max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 0 0 32px;
+  }
+
+  /* ── SCROLL FADE ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    section { padding: 60px 0; }
+
+    .host-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .host-photo-wrap {
+      position: static;
+      max-width: 200px;
+    }
+
+    .host-initials { font-size: 64px; }
+
+    .host-stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .testi-grid { grid-template-columns: 1fr; }
+
+    .form-card { padding: 32px 24px; }
+
+    .topbar-inner { justify-content: center; }
+
+    .countdown { gap: 8px; }
+    .cd-unit { min-width: 62px; padding: 12px 14px 8px; }
+    .cd-num { font-size: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-headline { font-size: 28px; }
+    .section-headline { font-size: 24px; }
+    .host-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-num { font-size: 20px; }
+    .btn-lg { font-size: 15px; padding: 16px 28px; }
+    .event-row { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     SECTION 1 — STICKY TOP BAR
+═══════════════════════════════════════ -->
+<div id="topbar">
+  <div class="topbar-inner">
+    <div class="live-pill">
+      <span class="pulse-dot"></span>
+      LIVE WORKSHOP
+    </div>
+    <div class="topbar-date">📅 <span id="topbar-date-str"></span> · 8:00 PM ET</div>
+    <div class="topbar-urgency">⚡ Only 47 Spots Remaining — Page Closes When Full</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — HERO
+═══════════════════════════════════════ -->
+<section id="hero">
+  <div class="container-sm" style="text-align:center;">
+    <div style="display:flex;justify-content:center;margin-bottom:28px;">
+      <div class="eyebrow">Free Live Workshop · Limited Seats</div>
+    </div>
+
+    <h1 class="hero-headline">
+      Stop Editing <span class="accent">Good</span> Videos.<br>
+      Start Creating <span class="accent">Elite</span> Content<br>
+      That <em class="display" style="font-style:italic;">Actually Performs.</em>
+    </h1>
+
+    <p class="hero-sub" style="margin:0 auto 36px;">
+      For video editors who already know the basics — but feel stuck at "good" and want to master the premium short-form workflow that gets real retention, real clients, and real income.
+    </p>
+
+    <!-- VSL EMBED -->
+    <div class="vsl-wrap">
+      <div style="position: relative; padding-bottom: 47.708333333333336%; height: 0;"><iframe src="https://www.loom.com/embed/d57e35c7a4ff40f6878b31216d2c934a" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;margin-bottom:36px;">
+      <a href="#register" class="btn">SAVE MY SPOT →</a>
+    </div>
+
+    <!-- EVENT ROW -->
+    <div class="event-row" style="justify-content:center;">
+      <span><span class="icon">📅</span> <span id="event-date-display"></span></span>
+      <span><span class="icon">🕗</span> 8:00 PM Eastern</span>
+      <span><span class="icon">💻</span> Live Online · Free to Attend</span>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-wrap">
+      <div class="countdown-label">Workshop Starts In</div>
+      <div class="countdown" style="justify-content:center;">
+        <div class="cd-unit"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Days</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">Minutes</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">Seconds</span></div>
+      </div>
+    </div>
+
+    <!-- PRIMARY CTA -->
+    <a href="#register" class="btn btn-lg">REGISTER FOR FREE →</a>
+    <p class="scarcity">⚠️ Only 47 seats. No replay. Register now or miss this cohort.</p>
+
+    <!-- SOCIAL PROOF BAR -->
+    <div class="proof-bar" style="max-width:580px;margin:32px auto 0;">
+      <div class="avatars">
+        <div class="avatar" style="background:#1e3a5f;">FM</div>
+        <div class="avatar" style="background:#1a3050;">SY</div>
+        <div class="avatar" style="background:#162845;">SG</div>
+        <div class="avatar" style="background:#122040;">OP</div>
+      </div>
+      <div>
+        <div class="proof-stars">★★★★★</div>
+        <div class="proof-text"><strong>100+ editors</strong> have already leveled up their workflow and income with Antonio's method.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — AGENDA
+═══════════════════════════════════════ -->
+<section id="agenda">
+  <div class="container">
+    <span class="section-tag">What You'll Learn</span>
+    <h2 class="section-headline">5 Pillars We'll Cover <span class="accent">Live</span></h2>
+    <p class="section-sub">A no-fluff breakdown of exactly what we'll work through together — designed to move you from "pretty good editor" to booked-out creative professional.</p>
+    <div class="divider"></div>
+
+    <div class="agenda-grid">
+
+      <div class="agenda-item">
+        <div class="agenda-num">01</div>
+        <div>
+          <div class="agenda-title">The Holistic Editing Approach: Rough Cut to Final Export</div>
+          <p class="agenda-desc">Walk through Antonio's complete A–Z editing workflow — the exact sequence of decisions (pacing, b-roll, design) that separates a forgettable reel from one that stops the scroll. You'll leave with a repeatable system you can apply to your next project immediately.</p>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-num">02</div>
+        <div>
+          <div class="agenda-title">Premium Pacing, B-Roll & Retention-Driven Design</div>
+          <p class="agenda-desc">Discover the specific pacing principles and visual choices that keep viewers watching all the way through — and why most editors miss them entirely. You'll understand how to use b-roll not as filler, but as a storytelling tool that compounds retention.</p>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-num">03</div>
+        <div>
+          <div class="agenda-title">Secret Sauce: Captions, Colors & Sound Design That Stand Out</div>
+          <p class="agenda-desc">Get Antonio's complete toolkit for making every element of your edit feel intentional and premium — from caption styling that matches the energy of the content, to the sound design layers that make viewers feel something. This is the 20% that creates 80% of the perceived quality.</p>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-num">04</div>
+        <div>
+          <div class="agenda-title">Pricing Your Work, Pitching Yourself & Getting Paid on Time</div>
+          <p class="agenda-desc">Learn the exact pricing framework Antonio uses to charge what his work is worth — including how to position yourself as a brand, not just a technician. You'll walk away knowing how to structure offers, respond to leads, and collect payment without the awkward back-and-forth.</p>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-num">05</div>
+        <div>
+          <div class="agenda-title">The Content-to-Client System: Attracting Work Through Your Feed</div>
+          <p class="agenda-desc">Unpack the exact method Antonio uses to attract consistent, quality clients through his content — including the Notion system he'll share live. By the end of this segment, you'll have a clear content strategy that makes your next client come to you.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4 — HOST
+═══════════════════════════════════════ -->
+<section id="host">
+  <div class="container">
+    <div class="host-grid">
+      <div class="host-photo-wrap">
+        <div class="host-initials">A</div>
+      </div>
+      <div>
+        <span class="section-tag">Your Host</span>
+        <h2 class="host-name">Antonio</h2>
+        <p class="host-tagline">Official Adobe Partner · Helping Video Editors Turn Skill Into a Fulfilling Creative Career</p>
+
+        <div class="host-bio">
+          <p>Antonio started where most of you are right now — a skilled editor who knew the craft, but couldn't figure out how to turn that skill into consistent income or a brand people remembered. He spent years in the trenches, freelancing, failing at pricing, and slowly figuring out what actually moved the needle.</p>
+          <p>Then everything changed. After systematizing his editing workflow, <strong>building a content engine that attracted clients on autopilot</strong>, and cracking the code on premium short-form production, he went from scraping gigs to building a reputation as one of the most trusted voices in the editing space — earning recognition as an <strong>Official Adobe Partner</strong>.</p>
+          <p>Today, Antonio teaches editors — from beginners landing their first $2K client to intermediate creators stuck under $7K/month — <strong>how to edit like a brand, price with confidence, and build a career that doesn't burn them out.</strong> His courses have been called "the stuff nobody else shares online," and this workshop is no exception.</p>
+        </div>
+
+        <div class="host-stats">
+          <div class="stat-box">
+            <span class="stat-num">100+</span>
+            <span class="stat-label">Students Coached</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">5★</span>
+            <span class="stat-label">Rated Program</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">Adobe</span>
+            <span class="stat-label">Official Partner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 5 — TESTIMONIALS
+═══════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <span class="section-tag">Student Results</span>
+    <h2 class="section-headline">Editors Who've Already <span class="accent">Made the Leap</span></h2>
+    <p class="section-sub">Don't take our word for it. Here's what real editors — at different stages — experienced after applying Antonio's method.</p>
+    <div class="divider"></div>
+
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-video-thumb">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="result-badge">Stuck → Booked Out in 8 Weeks</div>
+        <p class="testi-quote">"This course was exactly what I needed. The way Antonio shares his learnings makes everything easy to follow. <strong>My biggest mistake was trying to figure out the business side through trial and error</strong> — if I'd followed this structure earlier, I could've saved myself a lot of headaches."</p>
+        <div class="testi-name">Florian Mesaros</div>
+        <div class="testi-role">Freelance Video Editor, Vienna</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-video-thumb">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="result-badge">$0/mo → Consistent Client Flow</div>
+        <p class="testi-quote">"Antonio's masterclass gave me advanced Premiere Pro techniques, personal shortcuts, and a Notion system that makes content creation effortless. Beyond editing, <strong>it showed me how to value my work, grow consistently and secure clients step by step.</strong> A real game-changer."</p>
+        <div class="testi-name">Symon</div>
+        <div class="testi-role">Content Creator & Editor</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-video-thumb">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="result-badge">Broke Through the $6K/mo Ceiling</div>
+        <p class="testi-quote">"This mini course is insane value. <strong>Clear breakdowns of offers, pricing, and creative process — stuff most editing courses never cover.</strong> Highly recommend for any editor stuck at 6–7k/month or below."</p>
+        <div class="testi-name">Stathis Gkikas</div>
+        <div class="testi-role">Videographer & Editor</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-video-thumb">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="result-badge">Finally Started Building a Personal Brand</div>
+        <p class="testi-quote">"I gained a deep insight into Antonio's editing workflow and business approach. <strong>This masterclass didn't just show techniques — it motivated me to create more and finally start building my personal brand.</strong> Unexpected tips even as a videographer."</p>
+        <div class="testi-name">Alexander Pagitz</div>
+        <div class="testi-role">Videographer, Austria</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 6 — REGISTRATION FORM
+═══════════════════════════════════════ -->
+<section id="register">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto;">
+      <span class="section-tag">Secure Your Spot</span>
+      <h2 class="section-headline">Join the Free <span class="accent">Live Workshop</span></h2>
+      <p class="section-sub" style="margin:0 auto 40px;">Enter your details below to claim one of the 47 available seats. This workshop will not be recorded — the only way to get this training is to show up live.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="e.g. Alex" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number <span class="optional-tag">(optional — for SMS reminders)</span></label>
+        <input type="tel" placeholder="+1 (555) 000-0000" />
+      </div>
+      <a href="#register" class="btn btn-submit">REGISTER FOR FREE →</a>
+      <p class="privacy">🔒 Your information is 100% private and secure. We will never share or sell your data. By registering, you'll receive event reminders and updates from Antonio — unsubscribe any time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 7 — FINAL CTA
+═══════════════════════════════════════ -->
+<section id="final-cta">
+  <div class="container-sm">
+    <h2 class="final-headline">This Is Your Moment to Go From <span class="accent">Good to Elite.</span></h2>
+    <p class="final-sub">You've already got the skills. What's missing is the system — the premium workflow, the pricing confidence, and the content engine that makes clients come to you. That's exactly what this workshop delivers. For free. Live. Once.</p>
+    <a href="#register" class="btn btn-lg">REGISTER FOR FREE →</a>
+    <p class="scarcity" style="margin-top:16px;">⚠️ Only 47 seats. No replay. Register now or miss this cohort.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <p class="footer-mission">Helping video editors turn craft into a career — one elite edit at a time.</p>
+  <p class="footer-copy">Antonio © <span id="footer-year"></span> · All Rights Reserved</p>
+  <p class="footer-disclaimer">Results mentioned on this page are real testimonials from students. Individual results will vary based on experience, effort, and market conditions. This workshop is for educational purposes only and does not guarantee specific income outcomes. Antonio is an Official Adobe Partner.</p>
+</footer>
+
+<script>
+  // ── COUNTDOWN TIMER ──
+  // Target: 7 days from today at 8:00 PM ET
+  (function() {
+    const now = new Date();
+    const target = new Date(now);
+    target.setDate(now.getDate() + 7);
+    target.setHours(20, 0, 0, 0); // 8 PM local
+
+    // Display the event date strings
+    const opts = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+    const dateStr = target.toLocaleDateString('en-US', opts);
+    const shortOpts = { month: 'long', day: 'numeric', year: 'numeric' };
+    const shortDateStr = target.toLocaleDateString('en-US', shortOpts);
+
+    const topbarDateEl = document.getElementById('topbar-date-str');
+    const eventDateEl = document.getElementById('event-date-display');
+    if (topbarDateEl) topbarDateEl.textContent = shortDateStr;
+    if (eventDateEl) eventDateEl.textContent = dateStr;
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      const diff = target - new Date();
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+      const totalSecs = Math.floor(diff / 1000);
+      const days  = Math.floor(totalSecs / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins  = Math.floor((totalSecs % 3600) / 60);
+      const secs  = totalSecs % 60;
+
+      document.getElementById('cd-days').textContent  = pad(days);
+      document.getElementById('cd-hours').textContent = pad(hours);
+      document.getElementById('cd-mins').textContent  = pad(mins);
+      document.getElementById('cd-secs').textContent  = pad(secs);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  // ── FOOTER YEAR ──
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // ── SCROLL FADE-IN OBSERVER ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = el.dataset.delay || 0;
+        setTimeout(() => {
+          el.classList.add('visible');
+        }, delay);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  // Agenda items
+  document.querySelectorAll('.agenda-item').forEach((el, i) => {
+    el.dataset.delay = i * 100;
+    observer.observe(el);
+  });
+
+  // Stat boxes
+  document.querySelectorAll('.stat-box').forEach((el, i) => {
+    el.dataset.delay = i * 100;
+    observer.observe(el);
+  });
+
+  // Testimonial cards
+  document.querySelectorAll('.testi-card').forEach((el, i) => {
+    el.dataset.delay = i * 100;
+    observer.observe(el);
+  });
+
+  // Form card
+  document.querySelectorAll('.form-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Generic fade-ins
+  document.querySelectorAll('.fade-in').forEach((el, i) => {
+    el.dataset.delay = i * 80;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
